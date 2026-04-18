@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsha Vardhan K — AI Engineer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050508;--bg2:#08080e;--surface:#0d0d18;--surface2:#12121f;
+  --border:#1a1a2e;--border2:#252540;
+  --gold:#ffd700;--gold2:#ffaa00;--green:#00ff88;--blue:#4488ff;
+  --red:#ff3355;--purple:#aa44ff;--cyan:#00ddff;
+  --text:#c8c8e8;--muted:#6060a0;
+  --mono:'Share Tech Mono',monospace;
+  --display:'Press Start 2P',monospace;
+  --body:'Rajdhani',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);cursor:none;overflow-x:hidden;font-size:16px}
+
+/* CURSOR */
+#cur{position:fixed;width:20px;height:20px;pointer-events:none;z-index:99999;transform:translate(-50%,-50%)}
+#cur::before{content:'';position:absolute;inset:0;border:2px solid var(--gold);border-radius:50%;animation:curPulse 1.5s infinite}
+#cur::after{content:'';position:absolute;top:50%;left:50%;width:4px;height:4px;background:var(--gold);border-radius:50%;transform:translate(-50%,-50%)}
+@keyframes curPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.5}}
+
+/* STARS BG */
+#stars-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* FLOATING PARTICLES */
+#particles-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:.8rem 2rem;background:rgba(5,5,8,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2)}
+.nav-brand{font-family:var(--display);font-size:.5rem;color:var(--gold);letter-spacing:.05em;text-shadow:0 0 20px var(--gold)}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:.65rem;color:var(--muted);text-decoration:none;transition:color .2s;letter-spacing:.08em}
+.nav-links a:hover{color:var(--gold)}
+.nav-hp{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.6rem;color:var(--green)}
+.hp-bar{width:80px;height:6px;background:var(--border2);border-radius:3px;overflow:hidden}
+.hp-fill{height:100%;background:linear-gradient(90deg,var(--green),#00aa55);border-radius:3px;transition:width .3s}
+
+/* ═══════════════ LOADING SCREEN ═══════════════ */
+#loading{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.load-title{font-family:var(--display);font-size:clamp(.6rem,2vw,1.2rem);color:var(--gold);text-align:center;line-height:2;text-shadow:0 0 30px var(--gold);animation:flicker 3s infinite}
+.load-bar-wrap{width:300px;height:8px;border:1px solid var(--gold);border-radius:4px;overflow:hidden}
+.load-bar{height:100%;background:var(--gold);width:0;border-radius:4px;transition:width .05s}
+.load-text{font-family:var(--mono);font-size:.6rem;color:var(--muted)}
+@keyframes flicker{0%,95%,100%{opacity:1}96%{opacity:.3}98%{opacity:.7}}
+
+/* ═══════════════ HERO — TITLE SCREEN ═══════════════ */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;padding:6rem 2rem 4rem;text-align:center;overflow:hidden}
+.hero-press{font-family:var(--display);font-size:.5rem;color:var(--gold);letter-spacing:.1em;animation:blink 1.2s step-end infinite;margin-bottom:3rem}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-main-title{font-family:var(--display);font-size:clamp(1rem,4vw,2.2rem);color:var(--gold);line-height:1.6;text-shadow:0 0 40px rgba(255,215,0,.5),0 0 80px rgba(255,215,0,.2);margin-bottom:1rem;animation:heroGlow 3s ease-in-out infinite alternate}
+@keyframes heroGlow{from{text-shadow:0 0 20px rgba(255,215,0,.4)}to{text-shadow:0 0 60px rgba(255,215,0,.8),0 0 100px rgba(255,150,0,.3)}}
+.hero-sub{font-family:var(--mono);font-size:.75rem;color:var(--cyan);letter-spacing:.12em;margin-bottom:3rem;line-height:2}
+.hero-stats-box{border:2px solid var(--gold);padding:1.5rem 3rem;background:rgba(255,215,0,.03);margin-bottom:3rem;font-family:var(--mono);font-size:.65rem;line-height:2.2;color:var(--text);position:relative}
+.hero-stats-box::before,.hero-stats-box::after{content:'◆';position:absolute;color:var(--gold);font-size:1rem}
+.hero-stats-box::before{top:-12px;left:50%;transform:translateX(-50%)}
+.hero-stats-box::after{bottom:-12px;left:50%;transform:translateX(-50%)}
+.stat-row{display:flex;justify-content:space-between;gap:3rem}
+.stat-val{color:var(--gold)}
+.hero-btns{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+.rpg-btn{font-family:var(--display);font-size:.45rem;padding:.8rem 1.5rem;border:2px solid var(--gold);background:rgba(255,215,0,.05);color:var(--gold);cursor:none;transition:all .2s;letter-spacing:.05em;text-decoration:none;display:inline-block}
+.rpg-btn:hover{background:var(--gold);color:#000;box-shadow:0 0 30px var(--gold)}
+.rpg-btn.secondary{border-color:var(--cyan);color:var(--cyan);background:rgba(0,221,255,.03)}
+.rpg-btn.secondary:hover{background:var(--cyan);color:#000;box-shadow:0 0 30px var(--cyan)}
+.pixel-border{position:absolute;pointer-events:none}
+.corner-tl{top:5rem;left:1rem;border-top:2px solid var(--gold);border-left:2px solid var(--gold);width:40px;height:40px}
+.corner-tr{top:5rem;right:1rem;border-top:2px solid var(--gold);border-right:2px solid var(--gold);width:40px;height:40px}
+.corner-bl{bottom:2rem;left:1rem;border-bottom:2px solid var(--gold);border-left:2px solid var(--gold);width:40px;height:40px}
+.corner-br{bottom:2rem;right:1rem;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);width:40px;height:40px}
+
+/* ═══════════════ SECTION SHARED ═══════════════ */
+section{position:relative;z-index:1;padding:5rem 2rem}
+.sec-header{text-align:center;margin-bottom:3rem}
+.sec-chapter{font-family:var(--mono);font-size:.6rem;color:var(--gold);letter-spacing:.25em;text-transform:uppercase;margin-bottom:.75rem;display:flex;align-items:center;justify-content:center;gap:1rem}
+.sec-chapter::before,.sec-chapter::after{content:'';flex:1;max-width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.sec-chapter::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.sec-title{font-family:var(--display);font-size:clamp(.8rem,2.5vw,1.4rem);color:var(--text);line-height:1.6;margin-bottom:.5rem}
+.sec-title span{color:var(--gold)}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:0 0 3rem}
+
+/* ═══════════════ RPG QUEST GAME ═══════════════ */
+#quest{background:var(--bg2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.quest-wrap{max-width:900px;margin:0 auto}
+#quest-game{border:2px solid var(--gold);background:var(--surface);padding:0;position:relative;overflow:hidden;min-height:420px}
+.quest-topbar{background:rgba(255,215,0,.06);border-bottom:1px solid var(--border2);padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.6rem}
+.quest-location{color:var(--gold)}
+.quest-xp{color:var(--green)}
+#quest-body{padding:1.5rem}
+#quest-scene{font-family:var(--mono);font-size:.7rem;line-height:2;color:var(--text);margin-bottom:1.5rem;min-height:140px}
+#quest-scene .npc{color:var(--gold);font-weight:700}
+#quest-scene .action{color:var(--cyan);font-style:italic}
+#quest-scene .reward{color:var(--green)}
+#quest-scene .danger{color:var(--red)}
+#quest-choices{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.quest-choice{font-family:var(--mono);font-size:.6rem;padding:.75rem 1rem;border:1px solid var(--border2);background:rgba(255,255,255,.02);color:var(--text);cursor:none;transition:all .2s;text-align:left;display:flex;align-items:center;gap:.75rem;line-height:1.5}
+.quest-choice:hover{border-color:var(--gold);background:rgba(255,215,0,.06);color:var(--gold)}
+.quest-choice .choice-key{color:var(--gold);font-size:.65rem;min-width:1.5rem}
+#quest-inventory{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border2);font-family:var(--mono);font-size:.55rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.inv-badge{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:var(--gold);padding:.2rem .5rem;border-radius:2px}
+.quest-progress{display:flex;gap:.5rem;margin-top:1rem}
+.qp-dot{width:8px;height:8px;border-radius:50%;background:var(--border2);transition:background .3s}
+.qp-dot.done{background:var(--gold)}
+.qp-dot.active{background:var(--green);box-shadow:0 0 8px var(--green)}
+
+/* ═══════════════ CHARACTER SHEET (ABOUT) ═══════════════ */
+#about{background:var(--bg)}
+.char-sheet{max-width:900px;margin:0 auto;border:2px solid var(--gold);background:var(--surface);position:relative}
+.sheet-header{background:rgba(255,215,0,.08);border-bottom:1px solid var(--border2);padding:1rem 1.5rem;display:grid;grid-template-columns:80px 1fr auto;gap:1.5rem;align-items:center}
+.char-avatar{width:80px;height:80px;border:2px solid var(--gold);background:var(--surface2);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:.5rem;color:var(--gold);text-align:center;line-height:1.5;position:relative;overflow:hidden}
+.char-avatar::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,215,0,.1),transparent)}
+.char-name{font-family:var(--display);font-size:.75rem;color:var(--gold);line-height:2}
+.char-class{font-family:var(--mono);font-size:.6rem;color:var(--cyan)}
+.char-level{font-family:var(--display);font-size:.5rem;color:var(--gold);text-align:right;line-height:2}
+.sheet-body{padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.sheet-section-title{font-family:var(--display);font-size:.4rem;color:var(--gold);letter-spacing:.1em;margin-bottom:.75rem;border-bottom:1px solid var(--border2);padding-bottom:.5rem}
+.attr-row{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;font-family:var(--mono);font-size:.6rem;border-bottom:1px solid rgba(255,255,255,.03)}
+.attr-name{color:var(--muted)}
+.attr-bar{display:flex;gap:2px;align-items:center}
+.attr-pip{width:10px;height:10px;border:1px solid var(--border2);background:var(--border2)}
+.attr-pip.filled{background:var(--gold);border-color:var(--gold);box-shadow:0 0 4px var(--gold)}
+.attr-val{color:var(--gold);font-size:.55rem;min-width:2rem;text-align:right}
+.bio-text{font-family:var(--mono);font-size:.6rem;color:var(--text);line-height:2;grid-column:1/-1}
+.trait-list{display:flex;flex-wrap:wrap;gap:.4rem;grid-column:1/-1}
+.trait{font-family:var(--mono);font-size:.55rem;padding:.2rem .6rem;border:1px solid var(--border2);color:var(--muted)}
+.trait.gold{border-color:rgba(255,215,0,.4);color:var(--gold);background:rgba(255,215,0,.05)}
+.trait.blue{border-color:rgba(68,136,255,.4);color:var(--blue);background:rgba(68,136,255,.05)}
+.trait.green{border-color:rgba(0,255,136,.4);color:var(--green);background:rgba(0,255,136,.05)}
+
+/* ═══════════════ SKILL TREE ═══════════════ */
+#skills{background:var(--bg2);border-top:1px solid var(--border2)}
+.skill-tree-wrap{max-width:1000px;margin:0 auto}
+.skill-tree-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.skill-node{border:1px solid var(--border2);background:var(--surface);padding:1.25rem;position:relative;transition:all .3s;cursor:default}
+.skill-node::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--gold);transition:height .4s}
+.skill-node:hover::before{height:100%}
+.skill-node:hover{border-color:rgba(255,215,0,.4);background:rgba(255,215,0,.03);transform:translateY(-3px)}
+.skill-node.maxed{border-color:rgba(255,215,0,.6)}
+.skill-node.maxed::before{height:100%}
+.skill-icon-box{width:40px;height:40px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.75rem;background:var(--surface2)}
+.skill-name{font-family:var(--display);font-size:.4rem;color:var(--text);margin-bottom:.4rem;line-height:1.6}
+.skill-desc{font-family:var(--mono);font-size:.55rem;color:var(--muted);line-height:1.8;margin-bottom:.75rem}
+.skill-level{display:flex;gap:3px;align-items:center}
+.sl-bar{flex:1;height:4px;background:var(--border2);border-radius:2px;overflow:hidden}
+.sl-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s ease}
+.sl-txt{font-family:var(--mono);font-size:.5rem;color:var(--gold);min-width:3rem;text-align:right}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.sk-tag{font-size:.5rem;padding:.15rem .4rem;background:rgba(255,215,0,.08);color:var(--gold);border:1px solid rgba(255,215,0,.2)}
+
+/* ═══════════════ QUEST LOG (EXPERIENCE) ═══════════════ */
+#experience{background:var(--bg)}
+.quest-log{max-width:900px;margin:0 auto}
+.log-entry{border:1px solid var(--border2);background:var(--surface);margin-bottom:1rem;overflow:hidden;transition:border-color .2s}
+.log-entry:hover{border-color:rgba(255,215,0,.3)}
+.log-header{padding:1rem 1.25rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;cursor:pointer;background:rgba(255,255,255,.01)}
+.log-role{font-family:var(--display);font-size:.5rem;color:var(--gold);line-height:1.8;margin-bottom:.3rem}
+.log-org{font-family:var(--mono);font-size:.6rem;color:var(--cyan)}
+.log-date{font-family:var(--mono);font-size:.55rem;color:var(--muted);text-align:right;white-space:nowrap;border:1px solid var(--border2);padding:.2rem .5rem}
+.log-status{font-family:var(--mono);font-size:.5rem;margin-top:.3rem;text-align:right}
+.log-status.complete{color:var(--green)}
+.log-status.active{color:var(--gold)}
+.log-body{padding:0 1.25rem 1rem;display:none}
+.log-body.open{display:block}
+.log-bullets{list-style:none;font-family:var(--mono);font-size:.6rem;color:var(--text);line-height:2}
+.log-bullets li{padding:.2rem 0;padding-left:1rem;position:relative}
+.log-bullets li::before{content:'▸';position:absolute;left:0;color:var(--gold)}
+.log-xp{margin-top:.75rem;display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.55rem}
+.xp-bar{flex:1;height:4px;background:var(--border2);border-radius:2px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--green),#006633);border-radius:2px}
+.xp-txt{color:var(--green)}
+
+/* ═══════════════ INVENTORY (PROJECTS) ═══════════════ */
+#projects{background:var(--bg2);border-top:1px solid var(--border2)}
+.inventory-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.item-card{border:1px solid var(--border2);background:var(--surface);padding:1.25rem;position:relative;overflow:hidden;transition:all .3s;display:flex;flex-direction:column}
+.item-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,215,0,.03),transparent);opacity:0;transition:opacity .3s}
+.item-card:hover{border-color:rgba(255,215,0,.5);transform:translateY(-4px);box-shadow:0 8px 30px rgba(255,215,0,.08)}
+.item-card:hover::after{opacity:1}
+.item-rarity{font-family:var(--mono);font-size:.5rem;letter-spacing:.15em;margin-bottom:.5rem}
+.rarity-legendary{color:#ff8800}
+.rarity-epic{color:var(--purple)}
+.rarity-rare{color:var(--blue)}
+.rarity-common{color:var(--muted)}
+.item-icon{font-size:1.8rem;margin-bottom:.75rem}
+.item-name{font-family:var(--display);font-size:.5rem;color:var(--text);line-height:1.8;margin-bottom:.5rem}
+.item-desc{font-family:var(--mono);font-size:.58rem;color:var(--muted);line-height:1.9;flex:1;margin-bottom:.75rem}
+.item-stats{border-top:1px solid var(--border2);padding-top:.75rem;margin-top:auto}
+.item-stat-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.55rem;padding:.2rem 0}
+.ist-key{color:var(--muted)}
+.ist-val{color:var(--green)}
+.item-links{display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap}
+.item-link{font-family:var(--mono);font-size:.5rem;padding:.3rem .7rem;border:1px solid var(--border2);color:var(--muted);text-decoration:none;transition:all .2s}
+.item-link:hover{border-color:var(--gold);color:var(--gold)}
+.item-link.github{border-color:rgba(68,136,255,.3);color:var(--blue)}
+.item-link.github:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ═══════════════ GITHUB REPOS ═══════════════ */
+#github{background:var(--bg)}
+.repo-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem}
+.repo-card{border:1px solid var(--border2);background:var(--surface);padding:1rem;transition:all .2s;text-decoration:none;display:block}
+.repo-card:hover{border-color:rgba(68,136,255,.5);transform:translateY(-2px)}
+.repo-name{font-family:var(--mono);font-size:.65rem;color:var(--blue);margin-bottom:.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.repo-desc{font-family:var(--mono);font-size:.55rem;color:var(--muted);line-height:1.7;margin-bottom:.6rem;min-height:2.5rem}
+.repo-footer{display:flex;gap:.75rem;font-family:var(--mono);font-size:.5rem;color:var(--muted);flex-wrap:wrap}
+.repo-lang{display:flex;align-items:center;gap:.25rem}
+.lang-dot{width:8px;height:8px;border-radius:50%}
+.repo-stars{color:var(--gold)}
+.repo-forks{color:var(--cyan)}
+.github-cta{text-align:center;margin-top:2rem}
+
+/* ═══════════════ PUBLICATIONS / LORE ═══════════════ */
+#publications{background:var(--bg2);border-top:1px solid var(--border2)}
+.lore-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.lore-item{border:1px solid var(--border2);background:var(--surface);padding:1.25rem;display:grid;grid-template-columns:3rem 1fr;gap:1.25rem;align-items:start;transition:border-color .2s}
+.lore-item:hover{border-color:rgba(255,215,0,.4)}
+.lore-num{font-family:var(--display);font-size:.8rem;color:var(--gold);opacity:.4;line-height:1}
+.lore-title{font-family:var(--display);font-size:.5rem;color:var(--text);line-height:1.8;margin-bottom:.5rem}
+.lore-desc{font-family:var(--mono);font-size:.6rem;color:var(--muted);line-height:1.9;margin-bottom:.75rem}
+.lore-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.lore-tag{font-size:.5rem;padding:.2rem .5rem;border:1px solid rgba(255,215,0,.25);color:var(--gold)}
+
+/* ═══════════════ CONTACT / END SCREEN ═══════════════ */
+#contact{background:var(--bg);text-align:center;padding-bottom:6rem}
+.end-frame{max-width:600px;margin:0 auto;border:2px solid var(--gold);padding:3rem;background:var(--surface);position:relative}
+.end-frame::before{content:'★ MISSION COMPLETE ★';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--bg);color:var(--gold);font-family:var(--display);font-size:.4rem;padding:0 1rem;white-space:nowrap}
+.end-title{font-family:var(--display);font-size:clamp(.6rem,2vw,1rem);color:var(--gold);line-height:2;margin-bottom:1.5rem;text-shadow:0 0 30px var(--gold)}
+.end-desc{font-family:var(--mono);font-size:.65rem;color:var(--text);line-height:2.2;margin-bottom:2rem}
+.contact-email{font-family:var(--display);font-size:.6rem;color:var(--gold);text-decoration:none;display:inline-block;padding:.75rem 1.5rem;border:1px solid var(--gold);margin-bottom:1.5rem;transition:all .2s}
+.contact-email:hover{background:var(--gold);color:#000;box-shadow:0 0 30px var(--gold)}
+.social-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.social-link{font-family:var(--mono);font-size:.6rem;padding:.5rem 1.2rem;border:1px solid var(--border2);color:var(--muted);text-decoration:none;transition:all .2s}
+.social-link.gh:hover{border-color:var(--text);color:var(--text)}
+.social-link.li:hover{border-color:#0077b5;color:#0077b5}
+.social-link.tw:hover{border-color:var(--cyan);color:var(--cyan)}
+.social-link.lc:hover{border-color:#ffa116;color:#ffa116}
+.availability{margin-top:1.5rem;font-family:var(--mono);font-size:.6rem;color:var(--green);display:flex;align-items:center;justify-content:center;gap:.5rem}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;box-shadow:0 0 8px var(--green)}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* FOOTER */
+footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid var(--border2);padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.55rem;color:var(--muted);flex-wrap:wrap;gap:.5rem}
+footer span{color:var(--gold)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero-stats-box .stat-row{flex-direction:column;gap:.5rem}
+  .sheet-body,.skill-tree-grid{grid-template-columns:1fr}
+  #quest-choices{grid-template-columns:1fr}
+  .inventory-grid,.repo-grid{grid-template-columns:1fr}
+  .sheet-header{grid-template-columns:60px 1fr}
+  .char-level{display:none}
+  nav{padding:.8rem 1rem}
+  .nav-links{display:none}
+}
+
+/* SCANLINES */
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.04) 2px,rgba(0,0,0,.04) 4px);pointer-events:none;z-index:9998}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<canvas id="stars-canvas"></canvas>
+<canvas id="particles-canvas"></canvas>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="load-title">LOADING HERO DATA...<br>INITIALISING PORTFOLIO v2.0</div>
+  <div class="load-bar-wrap"><div class="load-bar" id="load-bar"></div></div>
+  <div class="load-text" id="load-text">Fetching GitHub repositories...</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">HVK_</div>
+  <ul class="nav-links">
+    <li><a href="#quest">⚔ QUEST</a></li>
+    <li><a href="#about">👤 CHARACTER</a></li>
+    <li><a href="#skills">✦ SKILLS</a></li>
+    <li><a href="#experience">📜 QUEST LOG</a></li>
+    <li><a href="#projects">🎒 INVENTORY</a></li>
+    <li><a href="#github">💾 REPOS</a></li>
+    <li><a href="#contact">📡 CONTACT</a></li>
+  </ul>
+  <div class="nav-hp">
+    HP <div class="hp-bar"><div class="hp-fill" id="nav-hp" style="width:100%"></div></div> 100
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="pixel-border corner-tl"></div>
+  <div class="pixel-border corner-tr"></div>
+  <div class="pixel-border corner-bl"></div>
+  <div class="pixel-border corner-br"></div>
+  <div class="hero-press">▶ PRESS ANY KEY TO BEGIN</div>
+  <div class="hero-main-title">HARSHA VARDHAN K</div>
+  <div class="hero-sub">
+    ⚔ AI ENGINEER &nbsp;·&nbsp; MSc ARTIFICIAL INTELLIGENCE<br>
+    🏰 UNIVERSITY OF BATH &nbsp;·&nbsp; ACADEMIC EXCELLENCE SCHOLAR<br>
+    🛡 AI SECURITY &nbsp;·&nbsp; ADVERSARIAL ML &nbsp;·&nbsp; RAG &nbsp;·&nbsp; AWS
+  </div>
+  <div class="hero-stats-box">
+    <div class="stat-row">
+      <div>CLASS: <span class="stat-val">AI Security Engineer</span></div>
+      <div>LEVEL: <span class="stat-val">MSc Yr 1</span></div>
+      <div>GUILD: <span class="stat-val">Univ. of Bath</span></div>
+    </div>
+    <div class="stat-row">
+      <div>USERS SERVED: <span class="stat-val">10,000+</span></div>
+      <div>ACCURACY: <span class="stat-val">85%</span></div>
+      <div>PUBLICATIONS: <span class="stat-val">3</span></div>
+    </div>
+    <div class="stat-row">
+      <div>REPOS: <span class="stat-val">71</span></div>
+      <div>LOCATION: <span class="stat-val">Bath, UK</span></div>
+      <div>AVAILABLE: <span class="stat-val">Aug 2026</span></div>
+    </div>
+  </div>
+  <div class="hero-btns">
+    <a href="#quest" class="rpg-btn">⚔ START QUEST</a>
+    <a href="#about" class="rpg-btn secondary">👤 VIEW CHARACTER</a>
+    <a href="mailto:harshavardhan.kummara75@gmail.com" class="rpg-btn secondary">📡 SEND MESSAGE</a>
+  </div>
+</section>
+
+<!-- ═══ RPG QUEST GAME ═══ -->
+<section id="quest">
+  <div class="sec-header">
+    <div class="sec-chapter">Chapter I</div>
+    <div class="sec-title">The <span>Quest</span> Board</div>
+    <p style="font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-top:.5rem">Navigate Harsha's journey — your choices reveal his story</p>
+  </div>
+  <div class="quest-wrap reveal">
+    <div id="quest-game">
+      <div class="quest-topbar">
+        <div class="quest-location" id="q-location">📍 The Crossroads of Learning</div>
+        <div class="quest-xp">XP: <span id="q-xp">0</span> / 1000</div>
+      </div>
+      <div id="quest-body">
+        <div id="quest-scene"></div>
+        <div id="quest-choices"></div>
+        <div id="quest-inventory">🎒 INVENTORY: <span id="inv-items" style="color:var(--muted)">empty</span></div>
+        <div class="quest-progress" id="q-progress"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHARACTER SHEET ═══ -->
+<section id="about">
+  <div class="sec-header reveal">
+    <div class="sec-chapter">Chapter II</div>
+    <div class="sec-title"><span>Character</span> Sheet</div>
+  </div>
+  <div class="char-sheet reveal">
+    <div class="sheet-header">
+      <div class="char-avatar">HVK<br>LVL 23</div>
+      <div>
+        <div class="char-name">HARSHA VARDHAN KUMMARA</div>
+        <div class="char-class">⚔ AI Security Engineer &amp; Researcher</div>
+        <div style="font-family:var(--mono);font-size:.55rem;color:var(--muted);margin-top:.4rem;line-height:1.8">
+          Academic Excellence Scholar · University of Bath, UK<br>
+          Open to Bristol · London · Galway from Aug 2026
+        </div>
+      </div>
+      <div class="char-level">LVL<br><span style="font-size:1.5rem;color:var(--gold)">23</span><br><div style="font-family:var(--mono);font-size:.45rem;color:var(--muted)">SCHOLAR</div></div>
+    </div>
+    <div class="sheet-body">
+      <div>
+        <div class="sheet-section-title">⚔ ATTRIBUTES</div>
+        <div class="attr-row"><span class="attr-name">Python Mastery</span><span class="attr-bar"><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip"></span></span><span class="attr-val">9/10</span></div>
+        <div class="attr-row"><span class="attr-name">AI Security</span><span class="attr-bar"><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip"></span><span class="attr-pip"></span></span><span class="attr-val">8/10</span></div>
+        <div class="attr-row"><span class="attr-name">System Design</span><span class="attr-bar"><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip"></span><span class="attr-pip"></span></span><span class="attr-val">8/10</span></div>
+        <div class="attr-row"><span class="attr-name">Cryptography</span><span class="attr-bar"><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip"></span><span class="attr-pip"></span><span class="attr-pip"></span></span><span class="attr-val">7/10</span></div>
+        <div class="attr-row"><span class="attr-name">Applied Maths</span><span class="attr-bar"><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip"></span></span><span class="attr-val">9/10</span></div>
+        <div class="attr-row"><span class="attr-name">Cloud / AWS</span><span class="attr-bar"><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip"></span><span class="attr-pip"></span><span class="attr-pip"></span></span><span class="attr-val">7/10</span></div>
+        <div class="attr-row"><span class="attr-name">Research</span><span class="attr-bar"><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip filled"></span><span class="attr-pip"></span><span class="attr-pip"></span></span><span class="attr-val">8/10</span></div>
+      </div>
+      <div>
+        <div class="sheet-section-title">📜 BACKGROUND</div>
+        <div style="font-family:var(--mono);font-size:.6rem;color:var(--text);line-height:2">
+          AI Engineer with deep expertise in mathematics and systems. MSc AI student at University of Bath (Academic Excellence Scholar). Researching adversarial ML, confidential computing, and post-quantum cryptography.<br><br>
+          Published author: <span style="color:var(--gold)">"System Design Simplified"</span> (Amazon Kindle). Open-source contributor to TensorFlow.
+        </div>
+        <div style="margin-top:1rem">
+          <div class="sheet-section-title">🏆 ACHIEVEMENTS</div>
+          <div style="font-family:var(--mono);font-size:.55rem;color:var(--muted);line-height:2.2">
+            <div>🏅 <span style="color:var(--gold)">Academic Excellence Scholar</span> — Univ. of Bath</div>
+            <div>📗 <span style="color:var(--gold)">Published Author</span> — System Design Simplified</div>
+            <div>🔬 <span style="color:var(--gold)">Research Author</span> — 2 Papers Published</div>
+            <div>🌐 <span style="color:var(--gold)">Open Source</span> — TensorFlow Contributor</div>
+            <div>👨‍🏫 <span style="color:var(--gold)">Mentor</span> — 50+ Students Taught</div>
+          </div>
+        </div>
+      </div>
+      <div class="trait-list">
+        <span class="trait gold">🤖 Adversarial ML</span>
+        <span class="trait gold">🔐 Post-Quantum Crypto</span>
+        <span class="trait blue">⚡ RAG Pipelines</span>
+        <span class="trait blue">☁ AWS Certified</span>
+        <span class="trait green">🐍 Python Expert</span>
+        <span class="trait green">🔥 PyTorch</span>
+        <span class="trait gold">🛡 AI Security</span>
+        <span class="trait blue">🌐 LangChain</span>
+        <span class="trait green">🐦 Flutter</span>
+        <span class="trait gold">📐 Linear Algebra</span>
+        <span class="trait blue">🗄 PostgreSQL</span>
+        <span class="trait green">🐳 Docker</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILL TREE ═══ -->
+<section id="skills">
+  <div class="sec-header reveal">
+    <div class="sec-chapter">Chapter III</div>
+    <div class="sec-title"><span>Skill</span> Tree</div>
+  </div>
+  <div class="skill-tree-wrap">
+    <div class="skill-tree-grid">
+      <div class="skill-node maxed reveal">
+        <div class="skill-icon-box">🤖</div>
+        <div class="skill-name">AI & MACHINE LEARNING</div>
+        <div class="skill-desc">Adversarial attacks, RAG pipelines, LLM fine-tuning, computer vision, reinforcement learning. MSc-level theory + production experience.</div>
+        <div class="skill-level"><div class="sl-bar"><div class="sl-fill" style="width:90%"></div></div><div class="sl-txt">LV 9</div></div>
+        <div class="skill-tags"><span class="sk-tag">PyTorch</span><span class="sk-tag">LangChain</span><span class="sk-tag">HuggingFace</span><span class="sk-tag">scikit-learn</span></div>
+      </div>
+      <div class="skill-node reveal">
+        <div class="skill-icon-box">🔐</div>
+        <div class="skill-name">SECURITY RESEARCH</div>
+        <div class="skill-desc">FGSM/PGD adversarial attacks, OWASP Top 10, post-quantum cryptography, JWT/bcrypt, timing-attack prevention, confidential computing.</div>
+        <div class="skill-level"><div class="sl-bar"><div class="sl-fill" style="width:80%"></div></div><div class="sl-txt">LV 8</div></div>
+        <div class="skill-tags"><span class="sk-tag">Cryptography</span><span class="sk-tag">OWASP</span><span class="sk-tag">Post-Quantum</span></div>
+      </div>
+      <div class="skill-node reveal">
+        <div class="skill-icon-box">⚙️</div>
+        <div class="skill-name">BACKEND ENGINEERING</div>
+        <div class="skill-desc">Scalable microservices, REST APIs, multi-threading, process management, distributed systems. Delivered 10K+ user systems.</div>
+        <div class="skill-level"><div class="sl-bar"><div class="sl-fill" style="width:85%"></div></div><div class="sl-txt">LV 8</div></div>
+        <div class="skill-tags"><span class="sk-tag">Python</span><span class="sk-tag">Node.js</span><span class="sk-tag">PostgreSQL</span><span class="sk-tag">Java</span></div>
+      </div>
+      <div class="skill-node reveal">
+        <div class="skill-icon-box">☁️</div>
+        <div class="skill-name">CLOUD & DEVOPS</div>
+        <div class="skill-desc">AWS EC2, RDS, S3, Lambda. Docker containerisation, CI/CD pipelines, IAM policies, network segmentation, security-first architecture.</div>
+        <div class="skill-level"><div class="sl-bar"><div class="sl-fill" style="width:70%"></div></div><div class="sl-txt">LV 7</div></div>
+        <div class="skill-tags"><span class="sk-tag">AWS</span><span class="sk-tag">Docker</span><span class="sk-tag">CI/CD</span><span class="sk-tag">Lambda</span></div>
+      </div>
+      <div class="skill-node reveal">
+        <div class="skill-icon-box">📐</div>
+        <div class="skill-name">APPLIED MATHEMATICS</div>
+        <div class="skill-desc">Linear algebra, optimisation theory, probability, statistical analysis, Bayesian inference — the mathematical backbone of AI systems.</div>
+        <div class="skill-level"><div class="sl-bar"><div class="sl-fill" style="width:92%"></div></div><div class="sl-txt">LV 9</div></div>
+        <div class="skill-tags"><span class="sk-tag">Linear Algebra</span><span class="sk-tag">Optimisation</span><span class="sk-tag">Probability</span></div>
+      </div>
+      <div class="skill-node reveal">
+        <div class="skill-icon-box">📱</div>
+        <div class="skill-name">MOBILE DEVELOPMENT</div>
+        <div class="skill-desc">Flutter cross-platform apps for iOS and Android. React Native, responsive UI design, RESTful API integration, full app lifecycle management.</div>
+        <div class="skill-level"><div class="sl-bar"><div class="sl-fill" style="width:75%"></div></div><div class="sl-txt">LV 7</div></div>
+        <div class="skill-tags"><span class="sk-tag">Flutter</span><span class="sk-tag">Dart</span><span class="sk-tag">React Native</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUEST LOG ═══ -->
+<section id="experience">
+  <div class="sec-header reveal">
+    <div class="sec-chapter">Chapter IV</div>
+    <div class="sec-title"><span>Quest</span> Log</div>
+  </div>
+  <div class="quest-log">
+    <div class="log-entry reveal">
+      <div class="log-header" onclick="toggleLog(this)">
+        <div>
+          <div class="log-role">SOFTWARE ENGINEER</div>
+          <div class="log-org">⚔ Onwe — Early-stage Startup · Bangalore, India</div>
+        </div>
+        <div>
+          <div class="log-date">Jun 2024 – Mar 2025</div>
+          <div class="log-status complete">✓ QUEST COMPLETE</div>
+        </div>
+      </div>
+      <div class="log-body">
+        <ul class="log-bullets">
+          <li>Built production backend services in Python, Node.js &amp; PostgreSQL serving 10,000+ users with sub-200ms API response times</li>
+          <li>Implemented secure auth with JWT tokens, bcrypt hashing, RBAC, OWASP Top 10 protections, and input validation</li>
+          <li>Designed AWS cloud infrastructure with IAM policies, network segmentation, and monitoring for production systems</li>
+          <li>Diagnosed and resolved a critical race condition in a multi-threaded payment service causing 3% transaction failures — reduced to 0%</li>
+          <li>Conducted code reviews focusing on security, performance and maintainability across the full stack</li>
+        </ul>
+        <div class="log-xp"><span class="xp-txt">XP GAINED:</span><div class="xp-bar"><div class="xp-fill" style="width:85%"></div></div><span class="xp-txt">+850 XP</span></div>
+      </div>
+    </div>
+    <div class="log-entry reveal">
+      <div class="log-header" onclick="toggleLog(this)">
+        <div>
+          <div class="log-role">OPEN SOURCE DEVELOPER</div>
+          <div class="log-org">🌐 TensorFlow (Google Open Source) · Remote</div>
+        </div>
+        <div>
+          <div class="log-date">Jun 2024 – Sep 2024</div>
+          <div class="log-status complete">✓ QUEST COMPLETE</div>
+        </div>
+      </div>
+      <div class="log-body">
+        <ul class="log-bullets">
+          <li>Contributed to TensorFlow core — merged PRs addressing numerical stability and API consistency improvements</li>
+          <li>Engaged with the global maintainer community through code reviews and issue discussions</li>
+          <li>Worked with one of the world's most active ML open-source repositories alongside Google engineers</li>
+        </ul>
+        <div class="log-xp"><span class="xp-txt">XP GAINED:</span><div class="xp-bar"><div class="xp-fill" style="width:60%"></div></div><span class="xp-txt">+600 XP</span></div>
+      </div>
+    </div>
+    <div class="log-entry reveal">
+      <div class="log-header" onclick="toggleLog(this)">
+        <div>
+          <div class="log-role">TEACHING ASSISTANT — DATA STRUCTURES & ALGORITHMS</div>
+          <div class="log-org">🏫 Parul University · Vadodara, India</div>
+        </div>
+        <div>
+          <div class="log-date">May 2023 – Jun 2024</div>
+          <div class="log-status complete">✓ QUEST COMPLETE</div>
+        </div>
+      </div>
+      <div class="log-body">
+        <ul class="log-bullets">
+          <li>Mentored 50+ students on algorithms, data structures, and problem-solving techniques</li>
+          <li>Explained complex CS concepts clearly — developed strong technical communication skills</li>
+          <li>Worked independently and collaboratively, supporting professors and students simultaneously</li>
+        </ul>
+        <div class="log-xp"><span class="xp-txt">XP GAINED:</span><div class="xp-bar"><div class="xp-fill" style="width:50%"></div></div><span class="xp-txt">+500 XP</span></div>
+      </div>
+    </div>
+    <div class="log-entry reveal">
+      <div class="log-header" onclick="toggleLog(this)">
+        <div>
+          <div class="log-role">MSc ARTIFICIAL INTELLIGENCE</div>
+          <div class="log-org">🏰 University of Bath · Bath, UK · Academic Excellence Scholar</div>
+        </div>
+        <div>
+          <div class="log-date">Sep 2025 – Sep 2026</div>
+          <div class="log-status active">⚡ IN PROGRESS</div>
+        </div>
+      </div>
+      <div class="log-body">
+        <ul class="log-bullets">
+          <li>Modules: Applied AI, Advanced Machine Learning, Deep Learning, Reinforcement Learning, Analytic Software Technologies</li>
+          <li>Focus: AI security, adversarial robustness, confidential computing, post-quantum cryptography</li>
+          <li>Awarded Academic Excellence Scholarship on merit — one of the top applicants in cohort</li>
+        </ul>
+        <div class="log-xp"><span class="xp-txt">XP GAINED:</span><div class="xp-bar"><div class="xp-fill" style="width:35%"></div></div><span class="xp-txt">+350 XP (ongoing)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INVENTORY (PROJECTS) ═══ -->
+<section id="projects">
+  <div class="sec-header reveal">
+    <div class="sec-chapter">Chapter V</div>
+    <div class="sec-title"><span>Inventory</span> — Projects</div>
+  </div>
+  <div class="inventory-grid">
+    <div class="item-card reveal">
+      <div class="item-rarity rarity-legendary">◆ LEGENDARY</div>
+      <div class="item-icon">🛡</div>
+      <div class="item-name">AI SECURITY: ADVERSARIAL ATTACK DETECTION</div>
+      <div class="item-desc">PyTorch-based system detecting adversarial attacks on ML models using statistical analysis and behaviour monitoring. Tested against FGSM and PGD attacks on CIFAR-10 and MNIST.</div>
+      <div class="item-stats">
+        <div class="item-stat-row"><span class="ist-key">Detection Accuracy</span><span class="ist-val">85%</span></div>
+        <div class="item-stat-row"><span class="ist-key">Attack Types</span><span class="ist-val">FGSM, PGD</span></div>
+        <div class="item-stat-row"><span class="ist-key">Datasets</span><span class="ist-val">CIFAR-10, MNIST</span></div>
+      </div>
+      <div class="item-links">
+        <a href="https://github.com/bugremover" target="_blank" class="item-link github">GitHub ↗</a>
+        <span class="item-link" style="color:var(--gold);border-color:rgba(255,215,0,.3)">Oct 2024</span>
+      </div>
+    </div>
+    <div class="item-card reveal">
+      <div class="item-rarity rarity-epic">◆ EPIC</div>
+      <div class="item-icon">🔑</div>
+      <div class="item-name">SECURE AUTH & ACCESS CONTROL SYSTEM</div>
+      <div class="item-desc">Full authentication system with JWT, bcrypt, RBAC, protection against timing attacks and injection. Includes experimental post-quantum key exchange mechanisms.</div>
+      <div class="item-stats">
+        <div class="item-stat-row"><span class="ist-key">Stack</span><span class="ist-val">Python, C</span></div>
+        <div class="item-stat-row"><span class="ist-key">Crypto</span><span class="ist-val">Post-Quantum</span></div>
+        <div class="item-stat-row"><span class="ist-key">Protection</span><span class="ist-val">Timing + Injection</span></div>
+      </div>
+      <div class="item-links">
+        <a href="https://github.com/bugremover" target="_blank" class="item-link github">GitHub ↗</a>
+        <span class="item-link" style="color:var(--gold);border-color:rgba(255,215,0,.3)">Sep 2024</span>
+      </div>
+    </div>
+    <div class="item-card reveal">
+      <div class="item-rarity rarity-epic">◆ EPIC</div>
+      <div class="item-icon">🌐</div>
+      <div class="item-name">NETWORK PROTOCOL ANALYSIS & SECURITY TOOL</div>
+      <div class="item-desc">Low-level packet analyser in C and Python using OS-level networking APIs. Identifies security vulnerabilities and detects anomalous traffic patterns in real-time.</div>
+      <div class="item-stats">
+        <div class="item-stat-row"><span class="ist-key">Language</span><span class="ist-val">C + Python</span></div>
+        <div class="item-stat-row"><span class="ist-key">Level</span><span class="ist-val">OS-level APIs</span></div>
+        <div class="item-stat-row"><span class="ist-key">Feature</span><span class="ist-val">Real-time Detection</span></div>
+      </div>
+      <div class="item-links">
+        <a href="https://github.com/bugremover" target="_blank" class="item-link github">GitHub ↗</a>
+        <span class="item-link" style="color:var(--gold);border-color:rgba(255,215,0,.3)">Aug 2024</span>
+      </div>
+    </div>
+    <div class="item-card reveal">
+      <div class="item-rarity rarity-rare">◆ RARE</div>
+      <div class="item-icon">🏪</div>
+      <div class="item-name">SCALABLE E-COMMERCE BACKEND</div>
+      <div class="item-desc">Distributed microservices system with service isolation, API auth, and secure inter-service communication. Comprehensive testing with SOLID principles and secure design patterns.</div>
+      <div class="item-stats">
+        <div class="item-stat-row"><span class="ist-key">Test Coverage</span><span class="ist-val">90%+</span></div>
+        <div class="item-stat-row"><span class="ist-key">Architecture</span><span class="ist-val">Microservices</span></div>
+        <div class="item-stat-row"><span class="ist-key">Stack</span><span class="ist-val">Python, Java, AWS</span></div>
+      </div>
+      <div class="item-links">
+        <a href="https://github.com/bugremover" target="_blank" class="item-link github">GitHub ↗</a>
+        <span class="item-link" style="color:var(--gold);border-color:rgba(255,215,0,.3)">Jul 2024</span>
+      </div>
+    </div>
+    <div class="item-card reveal">
+      <div class="item-rarity rarity-rare">◆ RARE</div>
+      <div class="item-icon">❓</div>
+      <div class="item-name">FAQ MANAGEMENT SYSTEM</div>
+      <div class="item-desc">A full-stack FAQ management platform built in Java. Handles dynamic question routing, admin controls, and efficient content management. One of the most starred repos.</div>
+      <div class="item-stats">
+        <div class="item-stat-row"><span class="ist-key">Language</span><span class="ist-val">Java</span></div>
+        <div class="item-stat-row"><span class="ist-key">Stars</span><span class="ist-val">★ 3</span></div>
+        <div class="item-stat-row"><span class="ist-key">Type</span><span class="ist-val">Full-stack</span></div>
+      </div>
+      <div class="item-links">
+        <a href="https://github.com/bugremover/FAQ-Management-System" target="_blank" class="item-link github">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="item-card reveal">
+      <div class="item-rarity rarity-rare">◆ RARE</div>
+      <div class="item-icon">🌾</div>
+      <div class="item-name">AGRIVENTURE — AGRO-TOURISM APP</div>
+      <div class="item-desc">Flutter mobile application supporting the published research paper on agro-tourism. Combines data-driven recommendations with agricultural tourism planning tools.</div>
+      <div class="item-stats">
+        <div class="item-stat-row"><span class="ist-key">Language</span><span class="ist-val">Dart / Flutter</span></div>
+        <div class="item-stat-row"><span class="ist-key">Stars</span><span class="ist-val">★ 1</span></div>
+        <div class="item-stat-row"><span class="ist-key">Linked Paper</span><span class="ist-val">Published ✓</span></div>
+      </div>
+      <div class="item-links">
+        <a href="https://github.com/bugremover/agriventure" target="_blank" class="item-link github">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GITHUB REPOS ═══ -->
+<section id="github">
+  <div class="sec-header reveal">
+    <div class="sec-chapter">Chapter VI</div>
+    <div class="sec-title"><span>GitHub</span> Arsenal — 71 Repos</div>
+  </div>
+  <div class="repo-grid" id="repo-grid">
+    <!-- Loaded from GitHub API via JS -->
+  </div>
+  <div class="github-cta reveal">
+    <a href="https://github.com/bugremover" target="_blank" class="rpg-btn">⚔ VIEW ALL 71 REPOS ON GITHUB ↗</a>
+  </div>
+</section>
+
+<!-- ═══ PUBLICATIONS ═══ -->
+<section id="publications">
+  <div class="sec-header reveal">
+    <div class="sec-chapter">Chapter VII</div>
+    <div class="sec-title">The <span>Lore</span> — Publications</div>
+  </div>
+  <div class="lore-list">
+    <div class="lore-item reveal">
+      <div class="lore-num">01</div>
+      <div>
+        <div class="lore-title">SYSTEM DESIGN SIMPLIFIED</div>
+        <div class="lore-desc">Published on Amazon Kindle (2024). A comprehensive technical book covering scalable system design — distributed systems, caching strategies, database design, microservices, and architecture patterns for production-grade applications. Written to make complex system design concepts accessible to engineers at all levels.</div>
+        <div class="lore-tags"><span class="lore-tag">Amazon Kindle</span><span class="lore-tag">System Design</span><span class="lore-tag">Distributed Systems</span><span class="lore-tag">Author</span></div>
+        <div style="margin-top:.75rem"><a href="https://www.amazon.co.uk/s?k=system+design+simplified" target="_blank" class="item-link" style="font-size:.5rem">View on Amazon ↗</a></div>
+      </div>
+    </div>
+    <div class="lore-item reveal">
+      <div class="lore-num">02</div>
+      <div>
+        <div class="lore-title">QUANTUM MACHINE LEARNING: APPLICATION OF QUANTUM SVMS FOR FINANCIAL DATA CLASSIFICATION</div>
+        <div class="lore-desc">Research paper exploring the application of Quantum Support Vector Machines (QSVMs) for classifying financial data. Bridges quantum computing and machine learning with direct implications for post-quantum security and financial AI systems.</div>
+        <div class="lore-tags"><span class="lore-tag">Quantum ML</span><span class="lore-tag">QSVMs</span><span class="lore-tag">Finance AI</span><span class="lore-tag">Post-Quantum</span><span class="lore-tag">Research</span></div>
+      </div>
+    </div>
+    <div class="lore-item reveal">
+      <div class="lore-num">03</div>
+      <div>
+        <div class="lore-title">AGRIVENTURE: A RESEARCH-BASED APPROACH TO AGRO-TOURISM</div>
+        <div class="lore-desc">Research paper exploring data-driven and AI-assisted approaches to agricultural tourism. Combines field research with analytical modelling to create a framework for sustainable agro-tourism development. Accompanied by a functional Flutter mobile application.</div>
+        <div class="lore-tags"><span class="lore-tag">Research</span><span class="lore-tag">AI Applications</span><span class="lore-tag">Agriculture</span><span class="lore-tag">Flutter</span></div>
+        <div style="margin-top:.75rem"><a href="https://github.com/bugremover/agriventure" target="_blank" class="item-link" style="font-size:.5rem">View App ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="sec-header reveal">
+    <div class="sec-chapter">Final Chapter</div>
+    <div class="sec-title">Mission <span>Complete</span></div>
+  </div>
+  <div class="end-frame reveal">
+    <div class="end-title">READY TO COLLABORATE?</div>
+    <div class="end-desc">
+      AI Engineer &amp; Security Researcher seeking opportunities<br>
+      in the UK from August 2026.<br>
+      Open to: Bristol · London · Galway · Remote
+    </div>
+    <a href="mailto:harshavardhan.kummara75@gmail.com" class="contact-email">📡 harshavardhan.kummara75@gmail.com</a>
+    <div class="availability"><div class="avail-dot"></div> Available from August 2026</div>
+    <div class="social-links">
+      <a href="https://github.com/bugremover" target="_blank" class="social-link gh">⚔ GitHub</a>
+      <a href="https://www.linkedin.com/in/harshavardhan-k-64441a221" target="_blank" class="social-link li">LinkedIn</a>
+      <a href="https://twitter.com/Harshav48308892" target="_blank" class="social-link tw">Twitter</a>
+      <a href="https://leetcode.com/harshavardhan75/" target="_blank" class="social-link lc">LeetCode</a>
+      <a href="https://www.instagram.com/iamharshaaaaaa/" target="_blank" class="social-link" style="">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>HARSHA VARDHAN KUMMARA</span>
+  <div style="font-family:var(--mono);font-size:.5rem;color:var(--muted)">
+    Made with ⚔ · Bath, UK · 2025–2026
+  </div>
+  <div>
+    <a href="https://github.com/bugremover" target="_blank" style="color:var(--muted);text-decoration:none;font-size:.5rem">github.com/bugremover</a>
+  </div>
+</footer>
+
+<script>
+// ═══ CURSOR ═══
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+
+// ═══ LOADING SCREEN ═══
+const msgs=['Fetching GitHub repositories...','Loading character attributes...','Initialising quest engine...','Rendering skill tree...','Calibrating adversarial defenses...','Portfolio ready!'];
+let prog=0;
+const bar=document.getElementById('load-bar'),txt=document.getElementById('load-text');
+const loadInt=setInterval(()=>{
+  prog+=Math.random()*18+5;
+  if(prog>100)prog=100;
+  bar.style.width=prog+'%';
+  txt.textContent=msgs[Math.floor(prog/100*5)]||msgs[5];
+  if(prog>=100){clearInterval(loadInt);setTimeout(()=>{document.getElementById('loading').style.opacity='0';setTimeout(()=>{document.getElementById('loading').style.display='none'},500)},600)}
+},120);
+
+// ═══ STARS ═══
+const sc=document.getElementById('stars-canvas'),sx=sc.getContext('2d');
+let SW,SH;
+function rsz(){SW=sc.width=window.innerWidth;SH=sc.height=window.innerHeight}
+rsz();window.addEventListener('resize',rsz);
+const stars=Array.from({length:200},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.2,twinkle:Math.random()*Math.PI*2,speed:Math.random()*.02+.005}));
+function drawStars(){
+  sx.clearRect(0,0,SW,SH);
+  stars.forEach(s=>{
+    s.twinkle+=s.speed;
+    const a=.3+Math.sin(s.twinkle)*.3;
+    sx.beginPath();sx.arc(s.x*SW,s.y*SH,s.r,0,Math.PI*2);
+    sx.fillStyle=`rgba(200,200,255,${a})`;sx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ═══ SCROLL REVEAL ═══
+const ro=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ═══ QUEST LOG TOGGLE ═══
+function toggleLog(h){const b=h.nextElementSibling;b.classList.toggle('open')}
+
+// ═══ GITHUB REPOS ═══
+const repos=[
+  {name:'FAQ-Management-System',desc:'Full-stack FAQ platform with dynamic routing and admin controls',lang:'Java',stars:3,forks:0,url:'https://github.com/bugremover/FAQ-Management-System'},
+  {name:'Microservice-Communication-Library',desc:'Library for microservice communication — service discovery, message queuing, distributed tracing',lang:'',stars:1,forks:0,url:'https://github.com/bugremover/Microservice-Communication-Library'},
+  {name:'agriventure',desc:'Flutter agro-tourism app supporting published research paper on AI and agriculture',lang:'Dart',stars:1,forks:0,url:'https://github.com/bugremover/agriventure'},
+  {name:'games',desc:'Game collection built in Dart/Flutter — interactive and playful projects',lang:'Dart',stars:1,forks:1,url:'https://github.com/bugremover/games'},
+  {name:'JournalApp',desc:'Java-based journaling application with secure storage and user management',lang:'Java',stars:1,forks:0,url:'https://github.com/bugremover/JournalApp'},
+  {name:'coding_club_webdevelopment',desc:'Web development workshop materials and demos for coding club sessions',lang:'CSS',stars:1,forks:0,url:'https://github.com/bugremover/coding_club_webdevelopment'},
+  {name:'adversarial-ml-defense',desc:'Adversarial attack detection system — 85% accuracy against FGSM and PGD attacks',lang:'Python',stars:0,forks:0,url:'https://github.com/bugremover'},
+  {name:'secure-auth-system',desc:'JWT + bcrypt authentication with post-quantum key exchange experiments',lang:'Python',stars:0,forks:0,url:'https://github.com/bugremover'},
+  {name:'network-analyzer',desc:'C/Python packet analyser using OS-level networking APIs for security monitoring',lang:'C',stars:0,forks:0,url:'https://github.com/bugremover'},
+];
+const langColors={Python:'#3572A5',Java:'#b07219',Dart:'#00B4AB',C:'#555555',CSS:'#563d7c','':'#888'};
+const rg=document.getElementById('repo-grid');
+repos.forEach(r=>{
+  const card=document.createElement('a');
+  card.href=r.url;card.target='_blank';card.className='repo-card reveal';
+  card.innerHTML=`
+    <div class="repo-name">📁 ${r.name}</div>
+    <div class="repo-desc">${r.desc||'No description'}</div>
+    <div class="repo-footer">
+      ${r.lang?`<span class="repo-lang"><span class="lang-dot" style="background:${langColors[r.lang]||'#888'}"></span>${r.lang}</span>`:''}
+      ${r.stars?`<span class="repo-stars">★ ${r.stars}</span>`:''}
+      ${r.forks?`<span class="repo-forks">⑂ ${r.forks}</span>`:''}
+    </div>`;
+  rg.appendChild(card);
+  ro.observe(card);
+});
+
+// ═══ NAV HP BAR — scrolled ═══
+window.addEventListener('scroll',()=>{
+  const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('nav-hp').style.width=(100-pct)+'%';
+});
+
+// ═══ RPG QUEST ENGINE ═══
+const QUESTS={
+  start:{
+    loc:'📍 The Crossroads of Learning',
+    xp:0,
+    text:`<span class="npc">NARRATOR:</span> You stand at the crossroads of the digital realm. Before you lies the path of a great engineer — <span style="color:var(--gold)">Harsha Vardhan K</span>, Academic Excellence Scholar at the University of Bath.\n\n<span class="action">The wind carries whispers of adversarial attacks, quantum algorithms, and distributed systems...</span>\n\nA glowing sign reads: <span class="reward">"WHERE WOULD YOU LIKE TO BEGIN YOUR JOURNEY?"</span>`,
+    choices:[
+      {key:'A',text:'⚔ Explore his AI Security Research',next:'security'},
+      {key:'B',text:'🏰 Learn about his Education',next:'education'},
+      {key:'C',text:'🛠 Discover his Engineering Work',next:'engineering'},
+      {key:'D',text:'📚 Read his Published Works',next:'publications'}
+    ]
+  },
+  security:{
+    loc:'🔐 The Security Citadel',
+    xp:150,
+    text:`<span class="npc">SECURITY GUARDIAN:</span> "Ah, you seek knowledge of the Adversarial Arts!"\n\nHarsha has built a <span style="color:var(--gold)">PyTorch-based detection system</span> that identifies adversarial attacks on ML models with <span class="reward">85% accuracy</span>.\n\n<span class="action">He fights against FGSM and PGD attacks — invisible perturbations that fool AI systems.</span>\n\nHis research interests span: <span style="color:var(--cyan)">confidential computing, post-quantum cryptography, zero-trust security</span> — perfectly aligned with HPE Labs.\n\n<span class="reward">🎁 You gained: [AI Security Badge] +150 XP</span>`,
+    choices:[
+      {key:'A',text:'🔮 Ask about post-quantum cryptography',next:'quantum'},
+      {key:'B',text:'🌐 Ask about network security work',next:'network'},
+      {key:'C',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'D',text:'🏆 View his full skillset',next:'skills_page'}
+    ]
+  },
+  education:{
+    loc:'🏰 University of Bath — The Grand Academy',
+    xp:100,
+    text:`<span class="npc">ACADEMY HERALD:</span> "Welcome to the halls of knowledge!"\n\nHarsha is an <span style="color:var(--gold)">MSc Artificial Intelligence</span> student at the University of Bath — awarded the prestigious <span class="reward">Academic Excellence Scholarship</span> on merit.\n\n<span class="action">His studies span: Advanced ML, Deep Learning, Reinforcement Learning, Applied AI...</span>\n\nBefore Bath, he achieved <span style="color:var(--cyan)">First Class with Distinction (7.6/10 — top 10%)</span> in BTech Computer Science at Parul University.\n\n<span class="reward">🎁 You gained: [Scholar Badge] +100 XP</span>`,
+    choices:[
+      {key:'A',text:'📜 What modules is he studying?',next:'modules'},
+      {key:'B',text:'⚔ How does he apply his knowledge?',next:'engineering'},
+      {key:'C',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'D',text:'🌟 See his achievements',next:'achievements'}
+    ]
+  },
+  engineering:{
+    loc:'⚙ The Engineering Forge',
+    xp:120,
+    text:`<span class="npc">MASTER ENGINEER:</span> "Step into the forge where real systems are built!"\n\nAt <span style="color:var(--gold)">Onwe</span> (early-stage startup), Harsha built backend systems serving <span class="reward">10,000+ users</span> with sub-200ms API response times.\n\n<span class="action">He once found a race condition in a payment service causing 3% transaction failures — fixed it to 0% in one sprint.</span>\n\nHe also contributed to <span style="color:var(--cyan)">TensorFlow (Google)</span> — merged PRs, engaged with maintainers globally.\n\n<span class="reward">🎁 You gained: [Engineer Badge] +120 XP</span>`,
+    choices:[
+      {key:'A',text:'💰 Tell me about the startup work',next:'startup'},
+      {key:'B',text:'🌐 Tell me about TensorFlow contributions',next:'tensorflow'},
+      {key:'C',text:'🎒 View his projects',next:'projects_page'},
+      {key:'D',text:'🔙 Return to the crossroads',next:'start'}
+    ]
+  },
+  publications:{
+    loc:'📚 The Great Library',
+    xp:130,
+    text:`<span class="npc">LIBRARIAN:</span> "Ah, a seeker of knowledge! Harsha has contributed to the archives..."\n\n<span style="color:var(--gold)">📗 "System Design Simplified"</span> — Published on Amazon Kindle. A comprehensive guide to scalable system design.\n\n<span style="color:var(--gold)">🔬 Quantum ML Paper</span> — Quantum SVMs for financial data classification. Bridges quantum computing and AI security.\n\n<span style="color:var(--gold)">🌾 Agriventure Paper</span> — AI-assisted agro-tourism research, with accompanying Flutter app.\n\n<span class="reward">🎁 You gained: [Author Badge] +130 XP</span>`,
+    choices:[
+      {key:'A',text:'🔮 Tell me about the Quantum paper',next:'quantum'},
+      {key:'B',text:'📗 Tell me about System Design book',next:'book'},
+      {key:'C',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'D',text:'📡 Contact Harsha directly',next:'contact_end'}
+    ]
+  },
+  quantum:{
+    loc:'🔮 The Quantum Realm',
+    xp:200,
+    text:`<span class="npc">QUANTUM SAGE:</span> "You've unlocked a rare branch of knowledge!"\n\nHarsha's research on <span style="color:var(--gold)">Quantum Support Vector Machines</span> explores how quantum algorithms outperform classical SVMs on financial data.\n\n<span class="action">This directly relates to post-quantum cryptography — preparing AI systems for a world where quantum computers break current encryption.</span>\n\nThis makes him uniquely positioned for roles at labs like <span style="color:var(--cyan)">HPE Labs Security Lab</span>, which focus on exactly these next-generation security challenges.\n\n<span class="reward">🎁 RARE ITEM UNLOCKED: [Quantum Researcher Badge] +200 XP</span>`,
+    choices:[
+      {key:'A',text:'🛡 Tell me about AI security work',next:'security'},
+      {key:'B',text:'📡 I\'m convinced — contact Harsha',next:'contact_end'},
+      {key:'C',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'D',text:'🌟 See his full achievements',next:'achievements'}
+    ]
+  },
+  startup:{
+    loc:'🚀 The Startup Quarter',
+    xp:110,
+    text:`<span class="npc">STARTUP CAPTAIN:</span> "Building real products is the ultimate test!"\n\nAt <span style="color:var(--gold)">Onwe</span>, Harsha delivered:\n<span class="reward">▸</span> Backend in Python, Node.js, PostgreSQL\n<span class="reward">▸</span> AWS infrastructure with IAM + segmentation\n<span class="reward">▸</span> OWASP Top 10 security protections\n<span class="reward">▸</span> 10,000+ users served\n<span class="reward">▸</span> Fixed a payment race condition to 0% failures\n\n<span class="action">All of this while maintaining sub-200ms response times in production.</span>\n\n<span class="reward">🎁 You gained: [Startup Veteran Badge] +110 XP</span>`,
+    choices:[
+      {key:'A',text:'⚔ Back to engineering overview',next:'engineering'},
+      {key:'B',text:'📡 Ready to hire — contact Harsha',next:'contact_end'},
+      {key:'C',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'D',text:'🔐 Tell me about security skills',next:'security'}
+    ]
+  },
+  tensorflow:{
+    loc:'🌐 The Open Source Citadel',
+    xp:90,
+    text:`<span class="npc">OPEN SOURCE GUARDIAN:</span> "Contributing to TensorFlow is no small feat!"\n\nHarsha contributed to <span style="color:var(--gold)">TensorFlow (Google)</span> — one of the world's most active ML repositories with millions of users.\n\n<span class="action">He merged PRs, resolved numerical stability issues, and engaged in code reviews with engineers worldwide.</span>\n\nThis demonstrates: <span style="color:var(--cyan)">ability to work in large codebases, communicate with global teams, and contribute to production-grade ML infrastructure.</span>\n\n<span class="reward">🎁 You gained: [Open Source Contributor Badge] +90 XP</span>`,
+    choices:[
+      {key:'A',text:'⚙ Back to engineering',next:'engineering'},
+      {key:'B',text:'🎒 View his projects',next:'projects_page'},
+      {key:'C',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'D',text:'📡 Contact Harsha',next:'contact_end'}
+    ]
+  },
+  modules:{
+    loc:'📖 The Curriculum Hall',
+    xp:80,
+    text:`<span class="npc">PROFESSOR:</span> "Let me show you the curriculum!"\n\nAt Bath, Harsha is studying:\n<span class="reward">▸ Applied AI</span> — practical ML systems\n<span class="reward">▸ Advanced Machine Learning</span> — theory &amp; implementation\n<span class="reward">▸ Deep Learning</span> — neural architectures\n<span class="reward">▸ Reinforcement Learning</span> — agents &amp; environments\n<span class="reward">▸ Analytic Software Technologies</span> — data systems\n\n<span class="action">Focus areas: Computer architecture, system security, cryptography, AI security applications.</span>\n\n<span class="reward">🎁 You gained: [Curriculum Badge] +80 XP</span>`,
+    choices:[
+      {key:'A',text:'🏰 Back to education',next:'education'},
+      {key:'B',text:'🔐 Tell me about AI security',next:'security'},
+      {key:'C',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'D',text:'📡 Contact Harsha',next:'contact_end'}
+    ]
+  },
+  achievements:{
+    loc:'🏆 The Hall of Fame',
+    xp:160,
+    text:`<span class="npc">HALL KEEPER:</span> "Behold the achievements of this hero!"\n\n<span class="reward">🏅 Academic Excellence Scholar</span> — University of Bath (merit-based)\n<span class="reward">📗 Published Author</span> — "System Design Simplified" on Amazon Kindle\n<span class="reward">🔬 Research Author</span> — 2 peer-reviewed papers published\n<span class="reward">🌐 Open Source Contributor</span> — TensorFlow (Google)\n<span class="reward">👨‍🏫 Educator</span> — Mentored 50+ students in DSA\n<span class="reward">💾 71 GitHub Repositories</span> — Active builder\n<span class="reward">🎮 Built this very portfolio</span> — Meta achievement!\n\n<span class="reward">🎁 You gained: [Hall of Fame Badge] +160 XP</span>`,
+    choices:[
+      {key:'A',text:'📡 I\'m impressed — contact Harsha',next:'contact_end'},
+      {key:'B',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'C',text:'⚔ Explore security research',next:'security'},
+      {key:'D',text:'🔮 Learn about quantum work',next:'quantum'}
+    ]
+  },
+  book:{
+    loc:'📗 The Author\'s Chamber',
+    xp:140,
+    text:`<span class="npc">BOOK KEEPER:</span> "A rare find — an engineer who can also write!"\n\n<span style="color:var(--gold)">"System Design Simplified"</span> covers:\n<span class="reward">▸</span> Distributed system architecture\n<span class="reward">▸</span> Database design patterns\n<span class="reward">▸</span> Caching strategies\n<span class="reward">▸</span> Microservices &amp; API design\n<span class="reward">▸</span> Scalability principles\n\n<span class="action">Published on Amazon Kindle — demonstrates Harsha's ability to explain complex technical concepts clearly. A skill rare in engineers.</span>\n\n<span class="reward">🎁 You gained: [Published Author Badge] +140 XP</span>`,
+    choices:[
+      {key:'A',text:'📚 Back to publications',next:'publications'},
+      {key:'B',text:'📡 Contact Harsha',next:'contact_end'},
+      {key:'C',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'D',text:'🌟 See all achievements',next:'achievements'}
+    ]
+  },
+  skills_page:{
+    loc:'✦ The Skill Tree Shrine',
+    xp:100,
+    text:`<span class="npc">SKILL MASTER:</span> "Observe the constellation of abilities!"\n\n<span style="color:var(--gold)">LV 9</span> — Python &amp; AI/ML (PyTorch, LangChain, HuggingFace)\n<span style="color:var(--gold)">LV 8</span> — Security Research (FGSM, Post-Quantum, OWASP)\n<span style="color:var(--gold)">LV 8</span> — Backend Engineering (Python, Node.js, PostgreSQL)\n<span style="color:var(--gold)">LV 9</span> — Applied Mathematics (Linear Algebra, Optimisation)\n<span style="color:var(--gold)">LV 7</span> — Cloud &amp; DevOps (AWS, Docker, CI/CD)\n<span style="color:var(--gold)">LV 7</span> — Mobile Dev (Flutter, Dart)\n\n<span class="reward">🎁 You gained: [Skill Observer Badge] +100 XP</span>`,
+    choices:[
+      {key:'A',text:'📡 Enough — I want to hire him',next:'contact_end'},
+      {key:'B',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'C',text:'⚔ Explore security research',next:'security'},
+      {key:'D',text:'🎒 View his projects',next:'projects_page'}
+    ]
+  },
+  projects_page:{
+    loc:'🎒 The Inventory Vault',
+    xp:120,
+    text:`<span class="npc">VAULT KEEPER:</span> "The hero's greatest crafted items!"\n\n<span class="reward">⚔ LEGENDARY:</span> Adversarial Attack Detection System (85% accuracy)\n<span style="color:var(--purple)">◆ EPIC:</span> Secure Auth &amp; Access Control (post-quantum crypto)\n<span style="color:var(--purple)">◆ EPIC:</span> Network Protocol Analyser (C + Python, OS-level)\n<span style="color:var(--blue)">◆ RARE:</span> Scalable E-Commerce Backend (90%+ test coverage)\n<span style="color:var(--blue)">◆ RARE:</span> FAQ Management System (Java, ★3)\n<span style="color:var(--blue)">◆ RARE:</span> Agriventure App (Flutter + Published Paper)\n\n<span class="action">All linked to github.com/bugremover</span>\n<span class="reward">🎁 You gained: [Inventor Badge] +120 XP</span>`,
+    choices:[
+      {key:'A',text:'📡 Contact Harsha now',next:'contact_end'},
+      {key:'B',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'C',text:'🌐 Ask about TensorFlow',next:'tensorflow'},
+      {key:'D',text:'🏆 See his achievements',next:'achievements'}
+    ]
+  },
+  network:{
+    loc:'🌐 The Network Watchtower',
+    xp:130,
+    text:`<span class="npc">NETWORK SENTINEL:</span> "Packet analysis is a deep art!"\n\nHarsha built a <span style="color:var(--gold)">Network Protocol Analysis Tool</span> in C and Python using OS-level networking APIs.\n\n<span class="action">It detects anomalous traffic patterns, parses low-level packet structures, and identifies potential security vulnerabilities in real-time.</span>\n\nThis shows rare depth: most AI engineers don't go down to the <span style="color:var(--cyan)">OS and networking layer</span>. Harsha's C background gives him a systems perspective that sets him apart.\n\n<span class="reward">🎁 You gained: [Network Analyst Badge] +130 XP</span>`,
+    choices:[
+      {key:'A',text:'🔐 Back to security',next:'security'},
+      {key:'B',text:'📡 Contact Harsha',next:'contact_end'},
+      {key:'C',text:'🔙 Return to the crossroads',next:'start'},
+      {key:'D',text:'🏆 See achievements',next:'achievements'}
+    ]
+  },
+  contact_end:{
+    loc:'📡 The Communication Tower',
+    xp:500,
+    text:`<span class="npc">QUEST MASTER:</span> <span class="reward">🎉 CONGRATULATIONS! YOU HAVE COMPLETED THE QUEST!</span>\n\n<span style="color:var(--gold)">You've discovered that Harsha Vardhan K is:</span>\n✓ AI Security Researcher with 85% detection accuracy\n✓ MSc AI Scholar at University of Bath\n✓ Backend engineer serving 10,000+ users\n✓ TensorFlow open-source contributor\n✓ Published author of 3 works\n✓ Available from August 2026\n\n<span class="action">Ready to work in Bristol, London, Galway, or remotely.</span>\n\n<span class="reward">📧 harshavardhan.kummara75@gmail.com</span>\n<span class="reward">💼 linkedin.com/in/harshavardhan-k-64441a221</span>\n<span class="reward">💾 github.com/bugremover</span>\n\n<span class="reward">🏆 BONUS XP: +500 — QUEST COMPLETE!</span>`,
+    choices:[
+      {key:'A',text:'📧 Send Email Now',next:'__email__'},
+      {key:'B',text:'💼 View LinkedIn',next:'__linkedin__'},
+      {key:'C',text:'💾 View GitHub',next:'__github__'},
+      {key:'D',text:'🔄 Play Again from Start',next:'start'}
+    ]
+  }
+};
+
+let inventory=[],totalXP=0,visitedNodes=new Set(),progressNodes=['start','education','engineering','security','quantum','achievements','contact_end'];
+
+function renderQuest(id){
+  const q=QUESTS[id];if(!q)return;
+  visitedNodes.add(id);
+  document.getElementById('q-location').textContent=q.loc;
+  totalXP+=q.xp;
+  document.getElementById('q-xp').textContent=totalXP;
+
+  // add to inventory
+  const badges={security:'AI Security Badge',education:'Scholar Badge',engineering:'Engineer Badge',publications:'Author Badge',quantum:'Quantum Badge',achievements:'Hall of Fame Badge',tensorflow:'OSS Badge',startup:'Startup Badge',contact_end:'QUEST COMPLETE!'};
+  if(badges[id]&&!inventory.includes(badges[id])){inventory.push(badges[id])}
+  document.getElementById('inv-items').innerHTML=inventory.length?inventory.map(i=>`<span class="inv-badge">${i}</span>`).join(''):'<span style="color:var(--muted)">empty</span>';
+
+  // animate text
+  const sceneEl=document.getElementById('quest-scene');
+  sceneEl.innerHTML='';
+  const lines=q.text.split('\n');
+  let delay=0;
+  lines.forEach(line=>{
+    const p=document.createElement('p');
+    p.innerHTML=line||'&nbsp;';
+    p.style.cssText=`opacity:0;transform:translateY(8px);transition:opacity .3s ${delay}s,transform .3s ${delay}s;margin-bottom:.4rem`;
+    sceneEl.appendChild(p);
+    setTimeout(()=>{p.style.opacity='1';p.style.transform='translateY(0)'},delay*1000+50);
+    delay+=.08;
+  });
+
+  // choices
+  const ch=document.getElementById('quest-choices');
+  ch.innerHTML='';
+  q.choices.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='quest-choice';
+    btn.innerHTML=`<span class="choice-key">[${c.key}]</span>${c.text}`;
+    btn.onclick=()=>{
+      if(c.next==='__email__'){window.location.href='mailto:harshavardhan.kummara75@gmail.com';return}
+      if(c.next==='__linkedin__'){window.open('https://www.linkedin.com/in/harshavardhan-k-64441a221','_blank');return}
+      if(c.next==='__github__'){window.open('https://github.com/bugremover','_blank');return}
+      renderQuest(c.next);
+    };
+    ch.appendChild(btn);
+  });
+
+  // progress
+  const prog=document.getElementById('q-progress');
+  prog.innerHTML='';
+  progressNodes.forEach(n=>{
+    const d=document.createElement('div');
+    d.className='qp-dot'+(n===id?' active':visitedNodes.has(n)?' done':'');
+    d.title=n;prog.appendChild(d);
+  });
+}
+
+renderQuest('start');
+
+// keyboard shortcuts
+document.addEventListener('keydown',e=>{
+  const choices=document.querySelectorAll('.quest-choice');
+  const map={KeyA:0,KeyB:1,KeyC:2,KeyD:3};
+  if(map[e.code]!==undefined&&choices[map[e.code]]){choices[map[e.code]].click()}
+});
+</script>
+</body>
+</html>
